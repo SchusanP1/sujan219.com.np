@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sujan Paudel — SUJAN.OS // Systems, Mobile, Full-Stack &amp; Hardware Engineer</title>
+    <meta
+      name="description"
+      content="Interactive hardware-grade portfolio of Sujan Paudel (@SchusanP1). Built with pure HTML, CSS, and vanilla JavaScript. Explore 13 shipped projects and 4 playable simulators."
+    />
+    <meta property="og:title" content="Sujan Paudel — SUJAN.OS // Tactile Engineering Studio" />
+    <meta
+      property="og:description"
+      content="13 shipped projects, 4 live playable browser simulators, and a hardware-grade engineering archive by Sujan Paudel (sujan219.com.np)."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://sujan219.com.np" />
+    <meta name="theme-color" content="#090A0C" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090A0C'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%231E222B' stroke-width='2'/%3E%3Cg fill='%23FF4D00'%3E%3Ccircle cx='22' cy='18' r='4'/%3E%3Ccircle cx='32' cy='18' r='4'/%3E%3Ccircle cx='42' cy='18' r='4'/%3E%3Ccircle cx='22' cy='28' r='4'/%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3Ccircle cx='42' cy='36' r='4'/%3E%3Ccircle cx='22' cy='46' r='4'/%3E%3Ccircle cx='32' cy='46' r='4'/%3E%3Ccircle cx='42' cy='46' r='4'/%3E%3C/g%3E%3Ccircle cx='50' cy='14' r='3' fill='%2300E599'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Overclock Easter Egg Banner -->
+    <div id="overclock-banner" class="overclock-banner hidden" role="status">
+      ⚡ OVERCLOCK TELEMETRY ACTIVE // 60→120Hz WAVEFORM BOOST ENABLED ⚡
+    </div>
+
+    <!-- Sticky Hardware Navbar -->
+    <header id="navbar" class="navbar">
+      <div class="container nav-inner">
+        <a href="#overview" class="brand" data-sfx="click">
+          <div class="brand-badge">
+            S
+            <span id="status-led" class="led-dot led-pulse"></span>
+          </div>
+          <div class="brand-text">
+            <div class="brand-row">
+              <span class="brand-name">SUJAN<span class="accent">.OS</span></span>
+              <span id="avail-pill" class="avail-pill">AVAILABLE</span>
+            </div>
+            <div id="nepal-clock" class="brand-clock">NEPAL // NPT</div>
+          </div>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#overview">Overview</a>
+          <a href="#lab">Live Lab</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button type="button" id="btn-palette" class="nav-btn search-btn" aria-label="Open Command Palette">
+            <svg viewBox="0 0 24 24" class="icon accent" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+            <span class="search-label">Search</span>
+            <kbd class="kbd-hint">⌘K</kbd>
+          </button>
+
+          <button type="button" id="btn-sfx" class="icon-btn" title="Enable tactile sound effects" aria-label="Toggle sound effects">
+            <svg id="icon-sfx-off" viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+            <svg id="icon-sfx-on" viewBox="0 0 24 24" class="icon hidden" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          </button>
+
+          <button type="button" id="btn-theme" class="icon-btn" title="Toggle Obsidian / Daylight theme" aria-label="Toggle theme">
+            <svg id="icon-sun" viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg id="icon-moon" viewBox="0 0 24 24" class="icon hidden" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+
+          <button type="button" id="btn-mobile-menu" class="icon-btn mobile-only" aria-label="Toggle mobile menu">
+            <svg id="icon-menu" viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            <svg id="icon-menu-close" viewBox="0 0 24 24" class="icon hidden" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-drawer" class="mobile-drawer hidden">
+        <a href="#overview">Overview</a>
+        <a href="#lab">Live Lab</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO SECTION -->
+      <section id="overview" class="hero section-border">
+        <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+
+        <div class="container hero-grid">
+          <div class="hero-left">
+            <div class="hero-badge">
+              <span class="led-dot led-pulse"></span>
+              <span class="mono-dim">sujan219.com.np</span>
+              <span class="badge-sep"></span>
+              <span id="role-cycler" class="font-dot accent">WINDOWS SYSTEMS ENGINEER</span>
+            </div>
+
+            <h1 class="hero-title">Sujan Paudel<span class="accent">.</span></h1>
+
+            <p class="hero-headline">
+              Full-spectrum engineer building low-latency systems, native mobile tools, web platforms &amp; embedded hardware.
+            </p>
+
+            <p class="hero-sub">
+              I engineer software that bridges silicon, audio buffers, wireless packets, and crisp human interfaces — from Windows WASAPI routers and 10-byte WebSocket gyro mice to Nothing-OS Android widgets and STM32 PCBs.
+            </p>
+
+            <div class="hero-ctas">
+              <button type="button" id="btn-hero-lab" class="btn-primary">
+                Launch Live Lab ↘
+              </button>
+              <a href="#projects" class="btn-secondary">Inspect 13 Projects</a>
+              <a href="https://github.com/SchusanP1" target="_blank" rel="noreferrer" class="btn-ghost">
+                GitHub ↗
+              </a>
+            </div>
+
+            <div id="hero-metrics" class="hero-metrics"></div>
+          </div>
+
+          <!-- Right: Interactive Signal Deck -->
+          <div class="hero-right">
+            <div class="hw-panel signal-deck">
+              <div class="deck-header">
+                <span class="mono-label">
+                  <span class="accent">◆</span> SIGNAL DECK // <span id="deck-channel">CH-01</span>
+                </span>
+                <span class="live-chip"><span class="led-dot"></span>LIVE</span>
+              </div>
+
+              <div class="scope-box scanline">
+                <canvas id="deck-scope" width="380" height="148"></canvas>
+                <div id="deck-stat" class="scope-stat font-dot">0.0 ms DRIFT</div>
+              </div>
+
+              <div class="deck-info">
+                <div>
+                  <div id="deck-title" class="deck-title">MultiHeadphone DSP</div>
+                  <div id="deck-sub" class="mono-muted">Ultrasonic AutoSync · 20+ QR phones</div>
+                </div>
+                <button type="button" id="btn-deck-open" class="btn-outline-accent">OPEN LAB →</button>
+              </div>
+
+              <div class="deck-modes" id="deck-modes">
+                <button type="button" class="deck-mode active" data-deck="audio">AUDIO</button>
+                <button type="button" class="deck-mode" data-deck="airmouse">GYRO</button>
+                <button type="button" class="deck-mode" data-deck="widget">WIDGET</button>
+                <button type="button" class="deck-mode" data-deck="terminal">SHELL</button>
+              </div>
+
+              <div class="deck-tip">
+                <span>TIP: Click background for shockwave</span>
+                <span>⌘K palette</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE LAB SECTION -->
+      <section id="lab" class="section section-border">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Playable Engineering Rack</div>
+              <h2 class="section-title">
+                Don&apos;t just read specs — <span class="accent">play the hardware.</span>
+              </h2>
+            </div>
+            <p class="section-desc">
+              Four pure HTML/CSS/JS interactive simulators modeled directly on Sujan&apos;s flagship Windows, Android, and systems builds.
+            </p>
+          </div>
+
+          <div class="hw-panel rack">
+            <!-- Rack Tab Bar -->
+            <div class="rack-tabs" role="tablist">
+              <button type="button" class="rack-tab active" data-tab="audio" role="tab">
+                <span class="tab-code">LAB-01</span>
+                <span class="tab-name">MultiHeadphone Sync</span>
+              </button>
+              <button type="button" class="rack-tab" data-tab="airmouse" role="tab">
+                <span class="tab-code">LAB-02</span>
+                <span class="tab-name">AirMouse Overlay</span>
+              </button>
+              <button type="button" class="rack-tab" data-tab="widget" role="tab">
+                <span class="tab-code">LAB-03</span>
+                <span class="tab-name">Nothing Widget</span>
+              </button>
+              <button type="button" class="rack-tab" data-tab="terminal" role="tab">
+                <span class="tab-code">LAB-04</span>
+                <span class="tab-name">SUJAN.OS Shell</span>
+              </button>
+            </div>
+
+            <!-- Rack Body -->
+            <div class="rack-body">
+              <!-- LAB 01: MultiHeadphone Sync -->
+              <div id="lab-audio" class="lab-pane active">
+                <div class="lab-toolbar">
+                  <div>
+                    <h3 class="lab-title">MultiHeadphone Acoustic Sync Engine</h3>
+                    <p class="mono-muted">
+                      Introduce Bluetooth delay, tweak per-device EQ/routing, then fire Ultrasonic AutoSync to lock phase.
+                    </p>
+                  </div>
+                  <div class="lab-actions">
+                    <button type="button" id="mh-synth-btn" class="btn-secondary small">▶ Play Synth Groove</button>
+                    <button type="button" id="mh-sync-btn" class="btn-primary small">⚡ ULTRASONIC AUTO-SYNC</button>
+                  </div>
+                </div>
+
+                <div class="scope-frame">
+                  <div class="scope-legend">
+                    <div class="legend-items">
+                      <span class="mint"><i class="swatch mint-bg"></i>CH1: WIRED REF (0ms)</span>
+                      <span class="accent"><i class="swatch accent-bg"></i>CH2: BT / WI-FI (<span id="mh-legend-drift">118</span>ms)</span>
+                    </div>
+                    <span id="mh-status-pill" class="status-pill drift">DRIFT DETECTED · 118ms</span>
+                  </div>
+                  <canvas id="mh-scope" width="860" height="150"></canvas>
+                  <div class="slider-row">
+                    <label for="mh-drift-slider" class="mono-muted">Simulated BT Latency</label>
+                    <input id="mh-drift-slider" class="hw-slider" type="range" min="0" max="220" value="118" />
+                    <span id="mh-drift-readout" class="font-dot accent readout">118 ms</span>
+                  </div>
+                </div>
+
+                <div id="mh-channels" class="channels-grid"></div>
+              </div>
+
+              <!-- LAB 02: AirMouse Overlay -->
+              <div id="lab-airmouse" class="lab-pane">
+                <div class="lab-toolbar">
+                  <div>
+                    <h3 class="lab-title">AirMouse Multi-Display Overlay &amp; Packet Inspector</h3>
+                    <p class="mono-muted">
+                      Move across the dual-DPI virtual screens or drag the phone gyro pad to inspect live 10-byte WebSocket frames.
+                    </p>
+                  </div>
+                  <div class="lab-actions">
+                    <button type="button" class="mode-pill active" data-air-mode="laser">Laser Pointer</button>
+                    <button type="button" class="mode-pill" data-air-mode="marker">Whiteboard</button>
+                    <button type="button" class="mode-pill" data-air-mode="gyro">Gyro Tilt Pad</button>
+                    <div id="air-colors" class="color-swatches hidden">
+                      <button type="button" class="swatch-btn active" data-color="#FF4D00" style="background:#FF4D00" aria-label="Orange"></button>
+                      <button type="button" class="swatch-btn" data-color="#00E599" style="background:#00E599" aria-label="Mint"></button>
+                      <button type="button" class="swatch-btn" data-color="#38BDF8" style="background:#38BDF8" aria-label="Cyan"></button>
+                      <button type="button" class="swatch-btn" data-color="#F3F1EC" style="background:#F3F1EC" aria-label="Bone"></button>
+                    </div>
+                    <button type="button" id="air-clear-btn" class="btn-ghost small">Clear</button>
+                  </div>
+                </div>
+
+                <div class="air-grid">
+                  <div id="air-stage" class="air-stage mode-laser">
+                    <span class="mon-tag left">DISPLAY 1 · 1920×1080 (100% DPI)</span>
+                    <span class="mon-tag right">DISPLAY 2 · 2560×1440 (125% DPI)</span>
+                    <canvas id="air-draw" width="860" height="240"></canvas>
+                    <canvas id="air-fx" width="860" height="240"></canvas>
+                    <span id="air-coords" class="air-coords">MON-1 (100%) · X:50% Y:50%</span>
+                  </div>
+
+                  <div id="air-gyro-panel" class="gyro-panel hidden">
+                    <div class="mono-muted">DRAG PHONE GYRO</div>
+                    <div id="gyro-pad" class="gyro-pad">
+                      <div id="gyro-knob" class="gyro-knob">GYRO</div>
+                    </div>
+                    <div class="mono-dim">Hold &amp; drag to steer</div>
+                  </div>
+                </div>
+
+                <div class="packet-box">
+                  <div class="packet-head">
+                    <span class="accent">LIVE 10-BYTE BINARY WEBSOCKET FRAME (TCP_NODELAY)</span>
+                    <span class="mono-muted">TX PACKETS: <strong id="air-pkt-count">0</strong></span>
+                  </div>
+                  <div id="air-packet" class="packet-grid"></div>
+                </div>
+              </div>
+
+              <!-- LAB 03: Nothing Music Widget -->
+              <div id="lab-widget" class="lab-pane">
+                <div class="lab-toolbar">
+                  <div>
+                    <h3 class="lab-title">Nothing OS 4×2 Dot-Matrix Music Widget</h3>
+                    <p class="mono-muted">
+                      Interactive replica of Nothing Music Player Widget v1.2.5 — toggle Ultra ECO to see battery &amp; matrix optimization.
+                    </p>
+                  </div>
+                  <button type="button" id="nw-eco-btn" class="btn-secondary small">ULTRA ECO: OFF</button>
+                </div>
+
+                <div class="nw-grid">
+                  <div id="nw-card" class="nw-card">
+                    <div class="nw-top">
+                      <span id="nw-mode-label"><i class="swatch accent-bg" id="nw-dot"></i>MEDIASESSION // 4×2 WIDGET</span>
+                      <span id="nw-battery">68% · 1.2%/HR</span>
+                    </div>
+
+                    <div class="nw-main">
+                      <div class="nw-art">
+                        <div id="nw-disc" class="nw-disc spinning">♪</div>
+                      </div>
+                      <div class="nw-meta">
+                        <div id="nw-title" class="font-dot nw-title">DOT MATRIX NIGHTS</div>
+                        <div id="nw-artist" class="nw-artist">SCHUSAN // OFFLINE MIX</div>
+                        <div id="nw-bars" class="nw-bars"></div>
+                        <div class="nw-lyric">
+                          <span class="lrc-tag">LRC</span>
+                          <span id="nw-lyric-text">Zero ads, zero cloud, only pure local sound</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="nw-bottom">
+                      <div class="nw-progress-track">
+                        <div id="nw-progress-fill" class="nw-progress-fill" style="width:28%"></div>
+                      </div>
+                      <div class="nw-controls">
+                        <button type="button" id="nw-prev" class="nw-ctrl" aria-label="Previous track">⏮</button>
+                        <button type="button" id="nw-play" class="nw-ctrl nw-play-btn" aria-label="Play or pause">❚❚</button>
+                        <button type="button" id="nw-next" class="nw-ctrl" aria-label="Next track">⏭</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="nw-side">
+                    <div class="hw-subtle side-card">
+                      <div class="mono-dim">ESTIMATED OVERLAY DRAW</div>
+                      <div id="nw-draw-val" class="font-dot mint side-big">1.2% / hr</div>
+                      <div id="nw-draw-sub" class="mono-muted">60 FPS visualizer · Dynamic accents</div>
+                    </div>
+                    <div class="hw-subtle side-card">
+                      <div class="mono-dim">LYRICS PRIORITY CHAIN</div>
+                      <ol class="lyrics-list">
+                        <li>1. Echo lyricInfo (local)</li>
+                        <li>2. Embedded audio file tags</li>
+                        <li>3. NothingMusicLyrics/ cache</li>
+                        <li>4. lrclib.net exact fallback</li>
+                      </ol>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- LAB 04: SUJAN.OS Shell -->
+              <div id="lab-terminal" class="lab-pane">
+                <div class="lab-toolbar">
+                  <div>
+                    <h3 class="lab-title">SUJAN.OS Interactive Terminal</h3>
+                    <p class="mono-muted">
+                      Try Tab completion, Up/Down history, or click a quick command chip below.
+                    </p>
+                  </div>
+                  <div class="lab-actions">
+                    <button type="button" class="chip-btn" data-cmd="neofetch">$neofetch</button>
+                    <button type="button" class="chip-btn" data-cmd="projects">$projects</button>
+                    <button type="button" class="chip-btn" data-cmd="skills">$skills</button>
+                    <button type="button" class="chip-btn" data-cmd="matrix">$matrix</button>
+                    <button type="button" class="chip-btn" data-cmd="overclock">$overclock</button>
+                  </div>
+                </div>
+
+                <div class="term-window">
+                  <div class="term-bar">
+                    <span><span class="accent">&gt;_</span> bash — sujan@sujan219.com.np</span>
+                    <div class="term-dots">
+                      <i style="background:#FF4D00"></i>
+                      <i style="background:#F59E0B"></i>
+                      <i style="background:#00E599"></i>
+                    </div>
+                  </div>
+                  <div id="term-output" class="term-output"></div>
+                  <canvas id="matrix-canvas" class="matrix-canvas hidden" width="840" height="300"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS SECTION -->
+      <section id="projects" class="section section-border">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Complete Project Archive</div>
+              <h2 class="section-title">
+                13 shipped builds across <span class="accent">every layer.</span>
+              </h2>
+            </div>
+
+            <div class="view-switch">
+              <button type="button" class="view-btn active" data-view="grid">Archive Grid</button>
+              <button type="button" class="view-btn" data-view="timeline">Timeline</button>
+            </div>
+          </div>
+
+          <div id="projects-controls" class="filter-bar">
+            <div id="category-pills" class="filter-pills">
+              <button type="button" class="filter-pill active" data-cat="all">All (13)</button>
+              <button type="button" class="filter-pill" data-cat="systems">Systems &amp; Desktop</button>
+              <button type="button" class="filter-pill" data-cat="mobile">Android &amp; Mobile</button>
+              <button type="button" class="filter-pill" data-cat="web">Web &amp; Full-Stack</button>
+              <button type="button" class="filter-pill" data-cat="hardware">AI &amp; Hardware</button>
+            </div>
+            <input
+              id="project-search"
+              type="text"
+              class="search-input"
+              placeholder="Filter by stack, name, code..."
+              aria-label="Filter projects"
+            />
+          </div>
+
+          <div id="projects-grid" class="projects-grid"></div>
+          <div id="projects-timeline" class="timeline hidden"></div>
+        </div>
+      </section>
+
+      <!-- SKILLS CIRCUIT SECTION -->
+      <section id="skills" class="section section-border">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Interactive Skills Circuit</div>
+              <h2 class="section-title">
+                Every badge backed by <span class="accent">proof of work.</span>
+              </h2>
+            </div>
+            <p class="section-desc">
+              Click any technology node on the PCB matrix to inspect the exact projects Sujan built with it.
+            </p>
+          </div>
+
+          <div class="skills-layout">
+            <div id="skills-grid" class="skills-grid"></div>
+            <aside id="skills-inspector" class="hw-panel inspector-card"></aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT SECTION -->
+      <section id="contact" class="section">
+        <div class="container contact-grid">
+          <div class="contact-left">
+            <div class="eyebrow">Open Signal Channel</div>
+            <h2 class="section-title">
+              Let&apos;s build something <span class="accent">unforgettable.</span>
+            </h2>
+            <p class="section-desc">
+              Open to software engineering roles, systems/Android contracts, ambitious web products, and creative collaborations with builders worldwide.
+            </p>
+
+            <div class="contact-cards">
+              <div class="contact-card">
+                <div>
+                  <div class="mono-dim">DIRECT EMAIL</div>
+                  <div class="contact-val">paudelsujan420@gmail.com</div>
+                </div>
+                <button type="button" id="btn-copy-email" class="btn-secondary small">Copy</button>
+              </div>
+
+              <a href="https://github.com/SchusanP1" target="_blank" rel="noreferrer" class="contact-card hover-accent">
+                <div>
+                  <div class="mono-dim">GITHUB PROFILE</div>
+                  <div class="contact-val">github.com/SchusanP1</div>
+                </div>
+                <span class="mono-mint">8 REPOS →</span>
+              </a>
+
+              <div class="contact-card">
+                <div>
+                  <div class="mono-dim">BASE STATION</div>
+                  <div class="contact-val">Pokhara / Kathmandu, Nepal · UTC+5:45</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-right">
+            <form id="contact-form" class="hw-panel contact-form">
+              <div class="deck-header">
+                <span class="mono-label">COMPOSE SIGNAL // DISPATCH</span>
+                <span class="live-chip"><span class="led-dot"></span>READY</span>
+              </div>
+
+              <div class="form-row">
+                <label class="field">
+                  <span>Your Name</span>
+                  <input id="cf-name" type="text" required placeholder="Alex / Hiring Team" />
+                </label>
+                <label class="field">
+                  <span>Subject</span>
+                  <input id="cf-subject" type="text" required placeholder="Opportunity / Project Idea" />
+                </label>
+              </div>
+
+              <label class="field">
+                <span>Message Payload</span>
+                <textarea id="cf-message" rows="5" required placeholder="Tell me what you're building or which project caught your eye..."></textarea>
+              </label>
+
+              <div class="form-foot">
+                <span class="mono-dim">Opens your mail client pre-filled &amp; copies payload.</span>
+                <button type="submit" class="btn-primary small">Transmit Signal ↗</button>
+              </div>
+
+              <div id="cf-notice" class="form-notice hidden">
+                Mail draft opened &amp; message copied to clipboard — ready to send!
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>SUJAN.OS</strong> · Built with pure HTML, CSS &amp; Vanilla JS · Sujan Paudel (sujan219.com.np)
+        </div>
+        <div class="footer-links">
+          <button type="button" id="btn-footer-palette">⌘K Command Palette</button>
+          <button type="button" id="btn-footer-term">Terminal Shell</button>
+          <span class="mint">13 Projects · 2026</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- PROJECT DOSSIER MODAL -->
+    <div id="project-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="hw-panel modal-panel">
+        <div class="modal-head">
+          <div class="modal-head-left">
+            <span id="modal-code" class="code-badge">SYS-01</span>
+            <span id="modal-sub" class="mono-muted"></span>
+          </div>
+          <div class="modal-head-actions">
+            <button type="button" id="modal-prev" class="icon-btn small" aria-label="Previous project">←</button>
+            <button type="button" id="modal-next" class="icon-btn small" aria-label="Next project">→</button>
+            <button type="button" id="modal-close" class="icon-btn small" aria-label="Close modal">✕</button>
+          </div>
+        </div>
+        <div id="modal-body" class="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- COMMAND PALETTE (CTRL+K / CMD+K) -->
+    <div id="cmd-palette" class="modal-backdrop palette-backdrop hidden" role="dialog" aria-modal="true" aria-label="Command Palette">
+      <div class="hw-panel palette-panel">
+        <div class="palette-input-row">
+          <span class="accent">⌕</span>
+          <input id="palette-input" type="text" placeholder="Jump to a project, simulator, or command..." autocomplete="off" />
+          <kbd class="kbd-hint">ESC</kbd>
+        </div>
+        <div id="palette-list" class="palette-list"></div>
+      </div>
+    </div>
+
+    <script src="data.js" defer></script>
+    <script src="app.js" defer></script>
+  </body>
+</html>
